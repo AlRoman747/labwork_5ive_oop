@@ -9,11 +9,13 @@ class Selection;
 
 class Node
 {
+public:
+    explicit Node(std::shared_ptr<Document> document);
+
 private:
     std::shared_ptr<Document> document_;
     std::unique_ptr<Node> left_;
     std::unique_ptr<Node> right_;
-    explicit Node(std::shared_ptr<Document> document);
     friend class BST;
 };
 
@@ -22,6 +24,8 @@ class BST
 private:
     std::unique_ptr<Node> root_;
     std::size_t size_ = 0;
+    static std::size_t heightOf(const Node *node);
+    static void collect(const Node *node, const Criterion &criterion, Selection &result);
 
 public:
     BST() = default;

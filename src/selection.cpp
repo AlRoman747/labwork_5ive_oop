@@ -9,11 +9,12 @@ Selection::Selection(const Selection &other) : size_(other.size_), capacity_(oth
     if (capacity_ > 0)
     {
         documents_ = std::make_unique<std::weak_ptr<Document>[]>(capacity_);
-
         for (std::size_t i = 0; i < size_; ++i)
             documents_[i] = other.documents_[i];
     }
 }
+
+Selection::Selection(Selection &&other) noexcept : documents_(std::move(other.documents_)), size_(std::exchange(other.size_, 0)), capacity_(std::exchange(other.capacity_, 0)) {}
 
 Selection &Selection::operator=(const Selection &other)
 {
@@ -64,5 +65,7 @@ const std::weak_ptr<Document> &Selection::operator[](std::size_t index) const
 }
 
 std::size_t Selection::size() const { return size_; }
+
+std::size_t Selection::capacity() const { return capacity_; }
 
 bool Selection::empty() const { return size_ == 0; }
